@@ -1,6 +1,6 @@
 ## Purpose
 
-**Nwipe Manager Monitor** is a desktop monitoring utility built with Qt6 and C++ for tracking multiple systems running the **ShredOS Parallel Nwipe Manager** (`hotplug.c`) over HTTP (`/api/status`)[cite: 1, 2]. When managing a bank of erasure nodes or hotplug drive enclosures, operators need an immediate, at-a-glance view of which machines are actively wiping drives, which are idle, and which have completed drives ready to swap.
+**ShredOS/Nwipe HotPlug Monitor** is a desktop monitoring utility built with Qt6 and C++ for tracking multiple systems running the **ShredOS Parallel Nwipe Manager** (`hotplug.c`) over HTTP (`/api/status`). When managing a bank of erasure nodes or hotplug drive enclosures, operators need an immediate, at-a-glance view of which machines are actively wiping drives, which are idle, and which have completed drives ready to swap.
 
 ### Key Capabilities
 
