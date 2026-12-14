@@ -7,5 +7,24 @@ set(CMAKE_AUTOMOC ON)
 
 find_package(Qt6 REQUIRED COMPONENTS Widgets Network)
 
-add_executable(nwipe_grid_cpp main.cpp)
+add_executable(nwipe_grid_cpp
+    main.cpp
+    ServerModel.h
+    ServerModel.cpp
+    ConfigManager.h
+    ConfigManager.cpp
+    ServerPollWorker.h
+    ServerPollWorker.cpp
+    StatusTooltipPopup.h
+    StatusTooltipPopup.cpp
+    ServerCell.h
+    ServerCell.cpp
+    PreferencesDialog.h
+    PreferencesDialog.cpp
+    ManageServersDialog.h
+    ManageServersDialog.cpp
+    MonitorWindow.h
+    MonitorWindow.cpp
+)
+
 target_link_libraries(nwipe_grid_cpp PRIVATE Qt6::Widgets Qt6::Network)
