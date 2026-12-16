@@ -14,6 +14,7 @@
 #include <QFrame>
 #include <QGridLayout>
 #include <QHBoxLayout>
+#include <QIcon>
 #include <QKeyEvent>
 #include <QLabel>
 #include <QLayoutItem>
@@ -52,6 +53,7 @@ MonitorWindow::MonitorWindow(
     m_flashSwapServers = settings.value("preferences/flash_swap_servers", true).toBool();
 
     setWindowTitle("Hotplug Nwipe Manager Monitor");
+    setWindowIcon(QIcon(":/icons/nwipe-monitor.png"));
 
     // Menu bar
     QMenu* fileMenu = menuBar()->addMenu("&File");
