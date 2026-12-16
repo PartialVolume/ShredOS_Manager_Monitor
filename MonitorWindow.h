@@ -92,6 +92,7 @@ private:
     QAction* m_pollToggleAction = nullptr;
 
     QLabel* m_wipingCountLabel = nullptr;
+    QLabel* m_swapDrivesCountLabel = nullptr;
     QLabel* m_idleCountLabel = nullptr;
     QLabel* m_swapCountLabel = nullptr;
     QLabel* m_totalCountLabel = nullptr;

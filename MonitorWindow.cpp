@@ -110,19 +110,23 @@ MonitorWindow::MonitorWindow(
     summaryLayout->setContentsMargins(12, 6, 12, 6);
     summaryLayout->setSpacing(18);
 
-    m_wipingCountLabel = new QLabel("Wiping: 0", summaryFrame);
+    m_wipingCountLabel = new QLabel("Wiping Drives: 0", summaryFrame);
     m_wipingCountLabel->setStyleSheet("color: #4ade80; font-weight: bold; border: none; background: transparent;");
 
-    m_idleCountLabel = new QLabel("Idle: 0", summaryFrame);
+    m_swapDrivesCountLabel = new QLabel("Swap Ready Drives: 0", summaryFrame);
+    m_swapDrivesCountLabel->setStyleSheet("color: #f87171; font-weight: bold; border: none; background: transparent;");
+
+    m_idleCountLabel = new QLabel("Idle Servers: 0", summaryFrame);
     m_idleCountLabel->setStyleSheet("color: #cbd5e1; font-weight: bold; border: none; background: transparent;");
 
-    m_swapCountLabel = new QLabel("Swap Ready: 0", summaryFrame);
+    m_swapCountLabel = new QLabel("Swap Ready Servers: 0", summaryFrame);
     m_swapCountLabel->setStyleSheet("color: #f87171; font-weight: bold; border: none; background: transparent;");
 
     m_totalCountLabel = new QLabel("Total Servers: 0", summaryFrame);
     m_totalCountLabel->setStyleSheet("color: #94a3b8; border: none; background: transparent;");
 
     summaryLayout->addWidget(m_wipingCountLabel);
+    summaryLayout->addWidget(m_swapDrivesCountLabel);
     summaryLayout->addWidget(m_idleCountLabel);
     summaryLayout->addWidget(m_swapCountLabel);
     summaryLayout->addStretch(1);
@@ -495,30 +499,35 @@ void MonitorWindow::repositionPinnedTooltipIfNeeded() {
 }
 
 void MonitorWindow::refreshSummaryCounts() {
-    int wiping = 0;
-    int idle = 0;
-    int swap = 0;
+    int wipingDrives = 0;
+    int swapReadyDrives = 0;
+    int idleServers = 0;
+    int swapServers = 0;
 
     for (const ServerCell* cell : m_cellOrder) {
         if (!cell) {
             continue;
         }
+        const ServerInfo& info = cell->info();
+        wipingDrives += info.drivesWiping;
+        swapReadyDrives += info.drivesReadySucceeded + info.drivesReadyFailed;
+
         switch (cell->state()) {
             case ServerState::Wiping:
-                ++wiping;
                 break;
             case ServerState::Idle:
-                ++idle;
+                ++idleServers;
                 break;
             case ServerState::Swap:
-                ++swap;
+                ++swapServers;
                 break;
         }
     }
 
-    m_wipingCountLabel->setText(QString("Wiping: %1").arg(wiping));
-    m_idleCountLabel->setText(QString("Idle: %1").arg(idle));
-    m_swapCountLabel->setText(QString("Swap Ready: %1").arg(swap));
+    m_wipingCountLabel->setText(QString("Wiping Drives: %1").arg(wipingDrives));
+    m_swapDrivesCountLabel->setText(QString("Swap Ready Drives: %1").arg(swapReadyDrives));
+    m_idleCountLabel->setText(QString("Idle Servers: %1").arg(idleServers));
+    m_swapCountLabel->setText(QString("Swap Ready Servers: %1").arg(swapServers));
 }
 
 void MonitorWindow::syncWorkerSnapshot() {
