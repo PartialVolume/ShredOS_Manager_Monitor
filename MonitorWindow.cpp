@@ -5,6 +5,7 @@
 #include "ServerCell.h"
 #include "ServerPollWorker.h"
 #include "StatusTooltipPopup.h"
+#include "HelpDialog.h"
 
 #include <QAction>
 #include <QApplication>
@@ -63,6 +64,12 @@ MonitorWindow::MonitorWindow(
     QAction* preferencesAction = fileMenu->addAction("&Preferences...");
     connect(preferencesAction, &QAction::triggered, this, &MonitorWindow::openPreferencesDialog);
 
+    // 1. Add the Help menu to the right of the File menu
+    QMenu* helpMenu = menuBar()->addMenu(tr("&Help"));
+    QAction* helpAction = helpMenu->addAction(tr("&Nwipe Monitor Help"));
+    helpAction->setShortcut(QKeySequence::HelpContents); // F1
+    connect(helpAction, &QAction::triggered, this, &MonitorWindow::onShowHelp);
+
     // Floating callout tooltip; hide it automatically when the app loses focus.
     m_tooltipPopup = new StatusTooltipPopup(this);
     if (qApp) {
@@ -72,6 +79,10 @@ MonitorWindow::MonitorWindow(
     // Main toolbar controls
     auto* toolbar = addToolBar("Controls");
     toolbar->setMovable(false);
+
+    // Add a Help button/action on the toolbar
+    toolbar->addAction(helpAction);
+    toolbar->addSeparator();
 
     m_pinTooltipAction = toolbar->addAction("Pin Tooltip");
     m_pinTooltipAction->setCheckable(true);
@@ -571,4 +582,9 @@ void MonitorWindow::refreshDetailBar() {
 
     m_detailTitle->setText(QString("Selected: %1  [%2]").arg(QString::fromStdString(info.name), stateLabel));
     m_detailBody->setText(QString::fromStdString(info.detail));
+}
+
+void MonitorWindow::onShowHelp() {
+    HelpDialog dialog(this);
+    dialog.exec();
 }
