@@ -29,6 +29,8 @@ private:
         Bottom
     };
 
+    void setMouseInteractive(bool interactive);
+
     QLabel* m_label = nullptr;
     PointerSide m_pointerSide = PointerSide::None;
     QPoint m_pointerAnchor;

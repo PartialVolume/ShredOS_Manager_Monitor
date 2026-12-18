@@ -12,9 +12,10 @@
 #include <algorithm>
 
 StatusTooltipPopup::StatusTooltipPopup(QWidget* parent)
-    : QWidget(parent, Qt::ToolTip | Qt::FramelessWindowHint | Qt::WindowDoesNotAcceptFocus) {
+    : QWidget(parent, Qt::ToolTip | Qt::FramelessWindowHint | Qt::WindowDoesNotAcceptFocus | Qt::WindowTransparentForInput) {
     setAttribute(Qt::WA_ShowWithoutActivating, true);
     setAttribute(Qt::WA_TranslucentBackground, true);
+    setAttribute(Qt::WA_TransparentForMouseEvents, true);
 
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(20, 16, 20, 16);
@@ -22,7 +23,8 @@ StatusTooltipPopup::StatusTooltipPopup(QWidget* parent)
 
     m_label = new QLabel(this);
     m_label->setTextFormat(Qt::PlainText);
-    m_label->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    m_label->setTextInteractionFlags(Qt::NoTextInteraction);
+    m_label->setAttribute(Qt::WA_TransparentForMouseEvents, true);
     m_label->setStyleSheet(
         "QLabel {"
         "  color: #f3f4f6;"
@@ -34,13 +36,34 @@ StatusTooltipPopup::StatusTooltipPopup(QWidget* parent)
     layout->addWidget(m_label);
 }
 
+void StatusTooltipPopup::setMouseInteractive(bool interactive) {
+    const bool transparent = !interactive;
+    if (testAttribute(Qt::WA_TransparentForMouseEvents) == transparent &&
+        windowFlags().testFlag(Qt::WindowTransparentForInput) == transparent) {
+        return;
+    }
+
+    const bool wasVisible = isVisible();
+    setAttribute(Qt::WA_TransparentForMouseEvents, transparent);
+    m_label->setAttribute(Qt::WA_TransparentForMouseEvents, transparent);
+    m_label->setTextInteractionFlags(interactive ? Qt::TextSelectableByMouse : Qt::NoTextInteraction);
+    setWindowFlag(Qt::WindowTransparentForInput, transparent);
+
+    if (wasVisible) {
+        show();
+        raise();
+    }
+}
+
 void StatusTooltipPopup::setPinnedStyle(bool pinned) {
     m_pinned = pinned;
+    setMouseInteractive(pinned);
     update();
 }
 
 void StatusTooltipPopup::showConnectedToRect(const ServerInfo& info, const QRect& globalCellRect, bool pinned) {
     m_pinned = pinned;
+    setMouseInteractive(pinned);
 
     QString text;
     text += QString("Server: %1 (%2:%3)%4\n")
