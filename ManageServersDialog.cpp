@@ -277,7 +277,7 @@ void ManageServersDialog::launchNextScanProbes() {
 
         auto* timeoutTimer = new QTimer(sock);
         timeoutTimer->setSingleShot(true);
-        timeoutTimer->setInterval(350);
+        timeoutTimer->setInterval(1500);
 
         connect(timeoutTimer, &QTimer::timeout, this, [this, sock, ip]() {
             finishSingleProbe(sock, ip, false);
