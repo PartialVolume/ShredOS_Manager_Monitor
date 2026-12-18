@@ -26,6 +26,8 @@ add_executable(nwipe_grid_cpp
     ManageServersDialog.cpp
     MonitorWindow.h
     MonitorWindow.cpp
+    HelpDialog.h
+    HelpDialog.cpp
     resources.qrc
 )
 

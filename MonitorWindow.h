@@ -61,6 +61,7 @@ private slots:
     void requestImmediatePoll();
     void onPollCompleted(const std::vector<ServerInfo>& updatedServers);
     void updateSwapPulse();
+    void onShowHelp();
 
 private:
     void updatePollingStateForHosts();
